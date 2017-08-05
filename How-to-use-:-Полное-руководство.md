@@ -15,7 +15,8 @@
 
 Использование Hard SPI сводится к подцеплению 6 линий () этого модуля и параметризацию модуля в коде, ничего сложного.
 
-Использование Soft SPI:
+Использование Soft SPI: 
+
     QuickSPI spi;
     spi.setBaseAddress(reinterpret_cast<void*>(0x43C30000));
     spi.setSlave(0);
