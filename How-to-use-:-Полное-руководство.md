@@ -16,3 +16,16 @@
 Использование Hard SPI сводится к подцеплению 6 линий () этого модуля и параметризацию модуля в коде, ничего сложного.
 
 Использование Soft SPI:
+    QuickSPI spi;
+    spi.setBaseAddress(reinterpret_cast<void*>(0x43C30000));
+    spi.setSlave(0);
+    spi.setRead(true);
+    spi.setOutgoingElementSize(16);
+    spi.setIncomingElementSize(9);
+    spi.setNumOutgoingElements(1);
+    spi.setNumWriteExtraToggles(5);
+    spi.setDivider(16);
+    spi.startTransaction();
+    
+    unsigned char buffer[2];
+    spi.readBits(9, buffer);
