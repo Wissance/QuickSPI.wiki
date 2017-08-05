@@ -19,14 +19,19 @@
 
     QuickSPI spi;
     spi.setBaseAddress(reinterpret_cast<void*>(0x43C30000));
+    spi.setCPOL(0);
+    spi.setCPHA(0);
+    spi.setDivider(2);
     spi.setSlave(0);
     spi.setRead(true);
     spi.setOutgoingElementSize(16);
     spi.setIncomingElementSize(9);
     spi.setNumOutgoingElements(1);
     spi.setNumWriteExtraToggles(5);
-    spi.setDivider(16);
+
+    unsigned char outgoingBuffer[2] = {1,15};
+    spi.writeBits(16, outgoingBuffer, 0);
     spi.startTransaction();
     
-    unsigned char buffer[2];
-    spi.readBits(9, buffer);
+    unsigned char incomingBuffer[2] = {0};
+    spi.readBits(9, incomingBuffer);
