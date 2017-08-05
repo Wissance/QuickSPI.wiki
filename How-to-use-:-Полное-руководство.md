@@ -35,3 +35,118 @@
     
     unsigned char incomingBuffer[2] = {0};
     spi.readBits(9, incomingBuffer);
+
+Описание интерфейса:
+
+    size_t QuickSPI::getControlSize();
+    Метод возвращает размер блока управления.
+
+    size_t QuickSPI::getBufferSize();
+    Метод возвращает текущий размер буфера (одинаковый как для буфера чтения, так и для буфера записи).
+
+    size_t QuickSPI::getWriteBufferStart();
+    Метод возвращает индекс начала буфера записи.
+
+    size_t QuickSPI::getWriteBufferEnd();
+    Метод возвращает индекс конца буфера записи.
+
+    size_t QuickSPI::getReadBufferStart();
+    Метод возвращает индекс начала буфера чтения.
+
+    size_t QuickSPI::getReadBufferEnd();
+    Метод возвращает индекс конца буфера чтения.
+
+    void* QuickSPI::getMemory();
+    Метод возвращает указатель на первый байт памяти.
+
+    void* QuickSPI::getWriteBuffer();
+    Метод возвращает указатель на первый байт буфера записи.
+
+    void* QuickSPI::getReadBuffer();
+    Метод возвращает указатель на первый байт буфера чтения.
+
+    unsigned char QuickSPI::getCPOL() const;
+    Метод возвращает значение полярности клока (0 или 1).
+
+    void QuickSPI::setCPOL(unsigned char pmCPOL);
+    Метод задает значение полярности клока (0 или 1).
+
+    unsigned char QuickSPI::getCPHA() const;
+    Метод возвращает значение фазы клока (0 или 1).
+
+    void QuickSPI::setCPHA(unsigned char pmCPHA);
+    Метод задает значение фазы клока (0 или 1).
+
+    bool QuickSPI::getBurst() const;
+    Метод возвращает текущий статус burst режима (true - активен, false - неактивен).
+
+    void QuickSPI::setBurst(bool pmBurst);
+    Метод активирует, либо деактивирует burst режим (true - активен, false - неактивен).
+
+    bool QuickSPI::getRead() const;
+    Метод возвращает текущий статус чтения.
+
+    void QuickSPI::setRead(bool pmRead);
+    Метод активирует, либо деактивирует чтение (true - активно, false - неактивно).
+
+    unsigned char QuickSPI::getSlave() const;
+    Метод возвращает текущий slave номер.
+
+    void QuickSPI::setSlave(unsigned char pmSlave);
+    Метод задает текущий slave номер (от 0 до 255).
+
+    unsigned char QuickSPI::getDivider() const;
+    Метод возвращает текущий делитель клока.
+
+    void QuickSPI::setDivider(unsigned char pmDivider);
+    Метод задает текущий делитель клока.
+
+	unsigned short getIncomingElementSize() const;
+	void setIncomingElementSize(unsigned short pmIncomingElementSize);
+
+	unsigned short getOutgoingElementSize() const;
+	void setOutgoingElementSize(unsigned short pmOutgoingElementSize);
+
+	unsigned short getNumIncomingElements() const;
+	void setNumIncomingElements(unsigned short pmNumIncomingElements);
+
+	unsigned short getNumOutgoingElements() const;
+	void setNumOutgoingElements(unsigned short pmNumOutgoingElements);
+
+	unsigned short getNumReadExtraToggles() const;
+	void setNumReadExtraToggles(unsigned short pmNumReadExtraToggles);
+
+	unsigned short getNumWriteExtraToggles() const;
+	void setNumWriteExtraToggles(unsigned short pmNumWriteExtraToggles);
+	void setIRQReceived(bool pmIRQReceived);
+
+	void* getBaseAddress() const;
+	void setBaseAddress(void* pmBaseAddress);
+
+	static size_t computeNumBytesIncludingBitRemainder(size_t numBits);
+	static size_t computeNumBytesExcludingBitRemainder(size_t numBits);
+	static size_t computeBitRemainder(size_t numBits);
+
+	static void copyBits(
+			size_t numBits,
+			const void* source,
+			void* destination,
+			size_t sourceStartBit,
+			size_t destinationStartBit);
+
+	void readBits(size_t numBits, void* buffer, size_t startBit);
+	void writeBits(size_t numBits, const void* buffer, size_t startBit);
+
+	static void reverseByteOrder(size_t numBytes, const void* source, void* destination);
+	static void reverseBitOrder(
+			size_t numBits,
+			const void* source,
+			void* destination,
+			size_t sourceStartBit,
+			size_t destinationStartBit);
+
+	size_t QuickSPI::computeNumIncomingBytes() const;
+	size_t QuickSPI::computeNumOutgoingBytes() const;
+
+	void QuickSPI::startTransaction();
+	void QuickSPI::syncMemory();
