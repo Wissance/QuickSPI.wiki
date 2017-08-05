@@ -101,52 +101,93 @@
     void QuickSPI::setDivider(unsigned char pmDivider);
     Метод задает текущий делитель клока.
 
-	unsigned short getIncomingElementSize() const;
-	void setIncomingElementSize(unsigned short pmIncomingElementSize);
+    unsigned short QuickSPI::getIncomingElementSize() const;
+    Метод возвращает текущий размер элемента входящего потока данных.
 
-	unsigned short getOutgoingElementSize() const;
-	void setOutgoingElementSize(unsigned short pmOutgoingElementSize);
+    void QuickSPI::setIncomingElementSize(unsigned short pmIncomingElementSize);
+    Метод задает текущий размер элемента входящего потока данных.
 
-	unsigned short getNumIncomingElements() const;
-	void setNumIncomingElements(unsigned short pmNumIncomingElements);
+    unsigned short QuickSPI::getOutgoingElementSize() const;
+    Метод возвращает текущий размер элемента исходящего потока данных.
 
-	unsigned short getNumOutgoingElements() const;
-	void setNumOutgoingElements(unsigned short pmNumOutgoingElements);
+    void QuickSPI::setOutgoingElementSize(unsigned short pmOutgoingElementSize);
+    Метод задает текущий размер элемента исходящего потока данных.
 
-	unsigned short getNumReadExtraToggles() const;
-	void setNumReadExtraToggles(unsigned short pmNumReadExtraToggles);
+    unsigned short QuickSPI::getNumIncomingElements() const;
+    Метод возвращает заданное количество элементов входящего потока данных. 
 
-	unsigned short getNumWriteExtraToggles() const;
-	void setNumWriteExtraToggles(unsigned short pmNumWriteExtraToggles);
-	void setIRQReceived(bool pmIRQReceived);
+    void QuickSPI::setNumIncomingElements(unsigned short pmNumIncomingElements);
+    Метод задает количество элементов входящего потока данных.
 
-	void* getBaseAddress() const;
-	void setBaseAddress(void* pmBaseAddress);
+    unsigned short QuickSPI::getNumOutgoingElements() const;
+    Метод возвращает заданное количество элементов исходящего потока данных. 
 
-	static size_t computeNumBytesIncludingBitRemainder(size_t numBits);
-	static size_t computeNumBytesExcludingBitRemainder(size_t numBits);
-	static size_t computeBitRemainder(size_t numBits);
+    void QuickSPI::setNumOutgoingElements(unsigned short pmNumOutgoingElements);
+    Метод задает количество элементов исходящего потока данных.
 
-	static void copyBits(
-			size_t numBits,
-			const void* source,
-			void* destination,
-			size_t sourceStartBit,
-			size_t destinationStartBit);
+    unsigned short QuickSPI::getNumReadExtraToggles() const;
+    Метод возвращает заданное количество дополнительных переключений после чтения элемента.
 
-	void readBits(size_t numBits, void* buffer, size_t startBit);
-	void writeBits(size_t numBits, const void* buffer, size_t startBit);
+    void QuickSPI::setNumReadExtraToggles(unsigned short pmNumReadExtraToggles);
+    Метод задает количество дополнительных переключений клока после чтения элемента.
 
-	static void reverseByteOrder(size_t numBytes, const void* source, void* destination);
-	static void reverseBitOrder(
-			size_t numBits,
-			const void* source,
-			void* destination,
-			size_t sourceStartBit,
-			size_t destinationStartBit);
+    unsigned short QuickSPI::getNumWriteExtraToggles() const;
+    Метод возвращает количество дополнительных переключений клока после записи элемента.
 
-	size_t QuickSPI::computeNumIncomingBytes() const;
-	size_t QuickSPI::computeNumOutgoingBytes() const;
+    void QuickSPI::setNumWriteExtraToggles(unsigned short pmNumWriteExtraToggles);
+    Метод задает количество дополнительных переключений клока после записи элемента.
 
-	void QuickSPI::startTransaction();
-	void QuickSPI::syncMemory();
+    void QuickSPI::setIRQReceived(bool pmIRQReceived);
+    Служебный метод уведомляющий данный экземпляр класса о приеме IRQ.
+
+    void* QuickSPI::getBaseAddress() const;
+    Метод возвращает указатель на область памяти размеченную под AXI.
+
+    void QuickSPI::setBaseAddress(void* pmBaseAddress);
+    Метод задает базовый адрес (адрес области памяти размеченной под AXI).
+
+    size_t QuickSPI::computeNumBytesIncludingBitRemainder(size_t numBits);
+    Метод принимает на вход количество бит и возвращает количество байт которое требуется для аккомодации всех бит.
+
+    size_t QuickSPI::computeNumBytesExcludingBitRemainder(size_t numBits);
+    Метод принимает на вход количество бит и возвращает количество целых байт игнорируя остаток.
+
+    size_t QuickSPI::computeBitRemainder(size_t numBits);
+    Метод принимает на вход количество бит и возвращает остаток(количество бит в последнем нецелом байте).
+
+    void QuickSPI::copyBits(
+        size_t numBits,
+        const void* source,
+        void* destination,
+        size_t sourceStartBit,
+        size_t destinationStartBit);
+    Метод копирует биты из одной области памяти в другую.
+    
+    void QuickSPI::readBits(size_t numBits, void* buffer, size_t startBit);
+    Метод копирует биты из буфера чтения.
+
+    void QuickSPI::writeBits(size_t numBits, const void* buffer, size_t startBit);
+    Метод копирует биты в буфер записи.
+
+    void QuickSPI::reverseByteOrder(size_t numBytes, const void* source, void* destination);
+    Метод изменяет порядок байт (с little-endian на big-endian и наоборот).
+
+    void QuickSPI::reverseBitOrder(
+        size_t numBits,
+        const void* source,
+        void* destination,
+        size_t sourceStartBit,
+        size_t destinationStartBit);
+    Метод изменяет порядок бит (с LSB на MSB и наоборот).
+
+    size_t QuickSPI::computeNumIncomingBytes() const;
+    Метод возвращает количество байт способное вместить количество бит во входящем потоке данных.
+
+    size_t QuickSPI::computeNumOutgoingBytes() const;
+    Метод возвращает количество байт способное вместить количество бит в исходящем потоке данных.
+
+    void QuickSPI::startTransaction();
+    Метод запускает модуль.
+
+    void QuickSPI::syncMemory();
+    Служебный метод синхронизирующий локальную и AXI память.
